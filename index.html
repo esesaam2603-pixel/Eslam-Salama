@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facial Rigging Studio - VS Code</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <h1>استوديو تحريك الوجه 3D Rig</h1>
+      <div class="actions">
+        <label class="btn primary">
+          رفع صورة
+          <input type="file" id="uploadInput" accept="image/*" hidden />
+        </label>
+        <button class="btn" id="toggleOverlayBtn">إخفاء/إظهار الخطوط</button>
+        <button class="btn" id="autoAnimBtn">تشغيل الأنيميشن</button>
+        <button class="btn" id="resetBtn">إعادة ضبط</button>
+      </div>
+    </header>
+
+    <!-- منطقة العرض المقسمة (فوق 3D Wireframe - تحت الصورة) -->
+    <main class="viewport">
+      <!-- النصف العلوي: الرأس الشبكي 3D -->
+      <section class="panel">
+        <span class="badge">3D Wireframe Rig</span>
+        <canvas id="rigCanvas"></canvas>
+      </section>
+
+      <!-- النصف السفلي: الصورة المرفوعة -->
+      <section class="panel">
+        <span class="badge">الصورة الحقيقية + التوجيه</span>
+        <canvas id="photoCanvas"></canvas>
+      </section>
+    </main>
+
+    <!-- لوحة التحكم في تعبيرات الوجه -->
+    <footer class="controls">
+      <div class="control-group">
+        <label>فتح الفم / التكشيرة <span id="mouthVal">0</span></label>
+        <input type="range" id="mouthSlider" min="0" max="100" value="0" />
+      </div>
+      <div class="control-group">
+        <label>رفع/تقطيب الحواجب <span id="browVal">0</span></label>
+        <input type="range" id="browSlider" min="-100" max="100" value="0" />
+      </div>
+      <div class="control-group">
+        <label>إمالة الرأس <span id="tiltVal">0</span>°</label>
+        <input type="range" id="tiltSlider" min="-25" max="25" value="0" />
+      </div>
+      <div class="control-group">
+        <label>تضييق العينين <span id="eyeVal">0</span></label>
+        <input type="range" id="eyeSlider" min="0" max="100" value="0" />
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
